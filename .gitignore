@@ -17,3 +17,6 @@ obj/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local secrets (see Config/Secrets.example.cs)
+Config/Secrets.cs

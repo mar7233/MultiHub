@@ -31,6 +31,19 @@ A cross-platform mobile app built with **.NET MAUI** that brings live exchange r
 
 ## Architecture
 
+```
+MultiHub/
+├── Config/        # Local secrets template (Secrets.example.cs)
+├── Helpers/       # Value converters and TurkishNormalizer
+├── Models/        # Currency, NewsItem, TaskItem, UserProfile, ...
+├── Services/      # Firebase auth, exchange rates, weather, tasks, local storage
+├── ViewModels/    # BaseViewModel and page view models
+├── Views/         # XAML pages and code-behind
+├── Resources/     # Icons, fonts, images, splash screen
+└── Platforms/     # Android, iOS, Windows specific code
+```
+
+
 - **MVVM**: view models (`TasksViewModel`, `HaberlerViewModel`, `EditTaskViewModel`) on a shared `BaseViewModel`
 - **Services**: `AuthService`, `CurrencyService`, `HavaDurumuServisi`, `TaskService`, `LocalProfileService`
 - **Shell navigation** with a flyout menu
@@ -40,6 +53,17 @@ A cross-platform mobile app built with **.NET MAUI** that brings live exchange r
 ## Run
 
 Requirements: .NET 10 SDK with the MAUI workload (included in Visual Studio's ".NET Multi-platform App UI development" workload).
+
+### Firebase setup
+
+Sign-in uses the Firebase Authentication REST API, which needs your project's Web API key:
+
+1. Copy `Config/Secrets.example.cs` to `Config/Secrets.cs`.
+2. Replace `YOUR_FIREBASE_WEB_API_KEY` with the key from Firebase Console → Project settings → General.
+
+`Config/Secrets.cs` is git-ignored, so the key stays on your machine. Without it the app still builds, but sign-in will not work.
+
+### Build and run
 
 ```bash
 dotnet workload install maui

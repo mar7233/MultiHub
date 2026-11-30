@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Maui.Storage;
+using MultiHubApp.Config;
 
 namespace MultiHubApp.Services
 {
@@ -12,7 +13,8 @@ namespace MultiHubApp.Services
     public class AuthServiceRest
     {
         private readonly HttpClient _http = new();
-        private const string FirebaseApiKey = "AIzaSyAVKwktWr0fnDMtPVoSLecEnCnK6RnziFQ"; // BURAYA GERÇEK API KEY EKLE
+        // The key is read from Config/Secrets.cs (not committed); see Config/Secrets.example.cs
+        private static readonly string FirebaseApiKey = Secrets.FirebaseApiKey;
 
         // Firebase endpoints
         private string SignUpUrl => $"https://identitytoolkit.googleapis.com/v1/accounts:signUp?key={FirebaseApiKey}";

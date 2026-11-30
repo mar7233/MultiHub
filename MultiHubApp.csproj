@@ -62,6 +62,11 @@
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 	</ItemGroup>
 
+	<!-- Use Config\Secrets.cs when it exists, otherwise fall back to the committed placeholder -->
+	<ItemGroup Condition="Exists('Config\Secrets.cs')">
+	  <Compile Remove="Config\Secrets.example.cs" />
+	</ItemGroup>
+
 	<ItemGroup>
 	  <Compile Update="Views\LoginPage.xaml.cs">
 	    <DependentUpon>LoginPage.xaml</DependentUpon>
